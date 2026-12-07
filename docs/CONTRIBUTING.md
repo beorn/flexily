@@ -21,15 +21,15 @@ bun run typecheck   # Type check without emitting
 ## Running Tests
 
 ```bash
-bun test                    # All tests (1774)
-bun test tests/layout.test.ts   # Specific test file
-bun test --watch            # Watch mode
+bun run test                    # All tests (1774)
+bun run test tests/layout.test.ts   # Specific test file
+bun run test:watch          # Watch mode
 ```
 
 The most important test layer is the **re-layout consistency suite** (1200+ fuzz tests). Always run it after layout changes:
 
 ```bash
-bun test tests/relayout-consistency.test.ts
+bun run test tests/relayout-consistency.test.ts
 ```
 
 ## Running Benchmarks
@@ -74,7 +74,7 @@ See `docs/` for detailed documentation on the algorithm, API, performance, and t
 
 ## Pull Request Guidelines
 
-1. **Run the full test suite** (`bun test`) — all 1774 tests must pass
+1. **Run the full test suite** (`bun run test`) — all 1774 tests must pass
 2. **Run `bun run typecheck`** — no type errors
 3. **Benchmark if touching hot paths** — include before/after numbers in the PR description
 4. **Keep Yoga API compatibility** — don't break the public API surface

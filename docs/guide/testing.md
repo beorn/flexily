@@ -9,7 +9,7 @@ Flexily uses a multi-layered testing strategy to ensure both initial layout corr
 Direct comparison against Yoga's WASM implementation. Both engines process the same node tree and must produce identical computed layouts.
 
 ```bash
-bun test tests/yoga-comparison.test.ts
+bun run test tests/yoga-comparison.test.ts
 ```
 
 ### 2. Layout Feature Tests (~105 tests)
@@ -17,7 +17,7 @@ bun test tests/yoga-comparison.test.ts
 Traditional example-based tests for each flexbox feature: grow, shrink, wrap, alignment, absolute positioning, aspect ratio, measure functions, etc.
 
 ```bash
-bun test tests/layout.test.ts
+bun run test tests/layout.test.ts
 ```
 
 ### 3. Re-layout Consistency Tests (~1200 tests)
@@ -27,7 +27,7 @@ The most sophisticated test layer. These test **incremental re-layout** — the 
 **Why this matters**: Flexily uses caching (fingerprints, layout cache, measure cache) to skip recomputing unchanged subtrees. These caches are essential for performance but create subtle correctness risks. All 3 bugs found in Flexily were invisible to single-pass tests.
 
 ```bash
-bun test tests/relayout-consistency.test.ts
+bun run test tests/relayout-consistency.test.ts
 ```
 
 #### Differential Oracle Pattern
@@ -86,7 +86,7 @@ When a fuzz test fails, the seed uniquely identifies the tree structure for repr
 Separate from relayout-consistency, these fuzz tests compare Flexily against Yoga on randomized trees, ensuring both produce identical results.
 
 ```bash
-bun test tests/differential-fuzz.fuzz.ts
+bun run test:fuzz
 ```
 
 ## Public Testing API (`flexily/testing`)
@@ -184,10 +184,10 @@ The test suite verifies these properties across random trees:
 
 ```bash
 # All flexily tests
-bun test
+bun run test
 
 # Just re-layout consistency (most thorough)
-bun test tests/relayout-consistency.test.ts
+bun run test tests/relayout-consistency.test.ts
 
 # Quick smoke test (targeted scenarios only)
 bun vitest run tests/relayout-consistency.test.ts -t "targeted"

@@ -574,7 +574,7 @@ The no-change case dominates (cursor movement, selection, scrolling). Flexily's 
 
 ### Modifying caching/fingerprinting
 
-1. **Run the re-layout fuzz tests**: `bun test tests/relayout-consistency.test.ts` (1200+ tests)
+1. **Run the re-layout fuzz tests**: `bun run test tests/relayout-consistency.test.ts` (1200+ tests)
 2. **Run mutation testing**: `bun scripts/mutation-test.ts` to verify fuzz suite catches deliberate cache mutations
 3. The differential oracle (`expectRelayoutMatchesFresh`) is the primary correctness tool: build tree -> layout -> dirty -> re-layout -> compare against fresh layout
 
@@ -618,13 +618,13 @@ bun run build
 
 ## Testing Hierarchy
 
-| Layer              | Tests     | Command                                                                      | What it verifies                  |
-| ------------------ | --------- | ---------------------------------------------------------------------------- | --------------------------------- |
-| Yoga compat        | 44        | `bun test tests/yoga-comparison.test.ts tests/yoga-overflow-compare.test.ts` | Identical output to Yoga          |
-| Feature tests      | ~110      | `bun test tests/layout.test.ts`                                              | Each flexbox feature in isolation |
-| **Re-layout fuzz** | **1200+** | `bun test tests/relayout-consistency.test.ts`                                | Incremental matches fresh         |
-| Mutation testing   | 4+        | `bun scripts/mutation-test.ts`                                               | Fuzz catches cache mutations      |
-| All tests          | 1495      | `bun test`                                                                   | Everything                        |
+| Layer              | Tests     | Command                                                                          | What it verifies                  |
+| ------------------ | --------- | -------------------------------------------------------------------------------- | --------------------------------- |
+| Yoga compat        | 44        | `bun run test tests/yoga-comparison.test.ts tests/yoga-overflow-compare.test.ts` | Identical output to Yoga          |
+| Feature tests      | ~110      | `bun run test tests/layout.test.ts`                                              | Each flexbox feature in isolation |
+| **Re-layout fuzz** | **1200+** | `bun run test tests/relayout-consistency.test.ts`                                | Incremental matches fresh         |
+| Mutation testing   | 4+        | `bun scripts/mutation-test.ts`                                                   | Fuzz catches cache mutations      |
+| All tests          | 1495      | `bun run test`                                                                   | Everything                        |
 
 The fuzz tests are the most important layer. They've caught 3 distinct caching bugs that all single-pass tests missed.
 
@@ -668,7 +668,7 @@ Key takeaway: For TUI use cases, the no-change case dominates (cursor movement, 
 
 ## Effective Strategies (Priority Order)
 
-1. **Run the re-layout fuzz suite** — `bun test tests/relayout-consistency.test.ts` (1200+ tests). If it passes, caching logic is correct for known patterns. If a seed fails, use `-t "seed=N"` to isolate.
+1. **Run the re-layout fuzz suite** — `bun run test tests/relayout-consistency.test.ts` (1200+ tests). If it passes, caching logic is correct for known patterns. If a seed fails, use `-t "seed=N"` to isolate.
 
 2. **Differential oracle testing** — Build tree → layout → dirty → re-layout → compare against fresh layout. Don't hardcode expected values. `expectRelayoutMatchesFresh()` in `testing.ts` does this automatically.
 

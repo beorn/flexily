@@ -56,8 +56,9 @@
   "scripts": {
     "build": "tsdown",
     "prepack": "tsdown",
-    "test": "bun --bun vitest run",
-    "test:watch": "bun --bun vitest",
+    "test": "bun --bun vitest run --project unit",
+    "test:fuzz": "bun --bun vitest run --project fuzz",
+    "test:watch": "bun --bun vitest --project unit",
     "test:vp": "vp test",
     "bench": "bun --bun vitest bench --run",
     "bench:check": "bun --bun vitest bench --run --reporter=json --outputFile=.bench-report.json && bun bench/check-unmeasured.ts .bench-report.json",
