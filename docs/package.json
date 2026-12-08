@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "vitepress": "1.6.4",
-    "vitepress-enrich": "^0.5.0",
+    "vitepress-enrich": "0.5.0",
     "vitepress-plugin-llms": "1.15.0"
   }
 }
