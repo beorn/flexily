@@ -84,7 +84,7 @@
   },
   "peerDependencies": {
     "debug": "^4.4.3",
-    "loggily": "^0.13.0"
+    "loggily": "^0.13.0 || ^0.14.0"
   },
   "peerDependenciesMeta": {
     "debug": {
